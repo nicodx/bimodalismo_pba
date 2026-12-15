@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="es" style="color-scheme:light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bimodalismo Electoral PBA · Tonelli & Amábili</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════════
+   SWISS / INTERNATIONAL STYLE
+   Papel blanco · tinta negra · grilla de 12 col
+   Sin sombras, sin radios. Color solo como dato.
+════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0A0A0A;
+  --paper:#FFFFFF;
+  --mute:#6E6E6E;
+  --hair:#DADADA;
+  --soft:#F3F3F1;
+  --accent:#FF3B00;
+  /* datos */
+  --p:#1F4BFF;      /* peronismo */
+  --jxc:#FFB800;    /* juntos / cambiemos */
+  --lla:#7A3CFF;    /* la libertad avanza */
+  --fit:#C8102E;    /* izquierda */
+  --otros:#12A150;  /* terceras vías */
+  --bn:#BEBEBE;     /* blancos y nulos */
+  color-scheme:light;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:'Inter',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+.num{font-variant-numeric:tabular-nums}
+.micro{font-size:12px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;line-height:1.3}
+.mute{color:var(--mute)}
+.sq{display:inline-block;width:10px;height:10px;margin-right:8px;vertical-align:-1px}
+.acc{color:var(--accent)}
+
+/* ── HEADER ── */
+#hdr{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--ink)}
+#hdr .in{display:flex;justify-content:space-between;align-items:center;height:52px;gap:24px}
+#hdr nav{display:flex;gap:26px}
+#hdr nav a{text-decoration:none;color:var(--mute);padding:4px 0;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
+#hdr nav a:hover{color:var(--ink)}
+#hdr nav a.on{color:var(--ink);border-color:var(--ink)}
+#prog{height:2px}
+#prog i{display:block;height:100%;width:0;background:var(--accent)}
+
+/* ── HERO ── */
+.hero{padding-top:28px}
+.hero-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.draft{border:1.5px solid var(--accent);color:var(--accent);padding:3px 8px}
+.hero h1{
+  font-weight:800;text-transform:uppercase;letter-spacing:-.055em;line-height:.86;
+  font-size:clamp(50px,11.6vw,170px);margin:56px 0 30px;
+}
+.hero h2{
+  font-weight:800;text-transform:uppercase;letter-spacing:-.035em;line-height:.98;
+  font-size:clamp(24px,4vw,54px);max-width:900px;
+}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:84px}
+.hero-row .l{font-size:clamp(22px,3vw,42px);font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.hero-row .r{font-size:clamp(16px,2vw,27px);font-weight:600;text-align:right;letter-spacing:-.02em;line-height:1.15}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink);margin-top:96px}
+.stats3>div{padding:16px 24px 20px 0}
+.stats3>div+div{padding-left:24px;border-left:1px solid var(--hair)}
+.stats3 b{display:block;font-size:clamp(36px,5.4vw,76px);font-weight:800;letter-spacing:-.05em;line-height:1;margin-bottom:8px}
+.hero-bottom{display:grid;grid-template-columns:1.3fr 1fr auto;gap:32px;align-items:end;padding:72px 0 32px}
+.hero-bottom .stmt{font-size:clamp(18px,2vw,26px);font-weight:700;letter-spacing:-.03em;line-height:1.1;max-width:380px}
+.idx{font-size:12px;font-weight:600;line-height:1.55;letter-spacing:.01em;text-transform:uppercase}
+.idx a{text-decoration:none;display:block}
+.idx a:hover{color:var(--accent)}
+.bigyear{font-size:clamp(34px,4.4vw,60px);font-weight:700;letter-spacing:-.04em;line-height:1}
+
+/* ── SECCIONES ── */
+.sec{padding-top:96px;scroll-margin-top:40px}
+.sec-head{border-top:2px solid var(--ink);padding-top:14px;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-bottom:48px}
+.sec-head .k{grid-column:span 3}
+.sec-head h2{grid-column:span 9;font-size:clamp(30px,5vw,70px);font-weight:800;letter-spacing:-.045em;line-height:.95;text-transform:uppercase}
+.sec-head p.sub{grid-column:4/-1;font-size:15px;color:var(--mute);max-width:560px;margin-top:-4px}
+
+/* ── TESIS ── */
+.thesis-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.thesis-grid .lab{grid-column:span 3}
+.thesis{grid-column:4/-1;font-size:clamp(20px,2.5vw,34px);font-weight:600;line-height:1.2;letter-spacing:-.025em}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px}
+.keys>div{border-top:1px solid var(--ink);padding-top:14px}
+.keys .micro{margin-bottom:10px}
+.keys p{font-size:16px;font-weight:500;line-height:1.4;letter-spacing:-.01em}
+
+/* ── TABS ── */
+.tabs{display:flex;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);overflow-x:auto}
+.tabs button{
+  flex:1;min-width:170px;text-align:left;background:none;border:0;border-right:1px solid var(--ink);
+  padding:14px 16px;cursor:pointer;display:flex;gap:12px;align-items:baseline;transition:background .15s,color .15s;
+}
+.tabs button:last-child{border-right:0}
+.tabs button:hover{background:var(--soft)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+.tabs .n{opacity:.55}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:40px 0 28px;flex-wrap:wrap}
+.panel-head h3{font-size:clamp(26px,3.4vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1;text-transform:uppercase}
+.panel-head p{font-size:14px;color:var(--mute);max-width:380px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr)}
+.card{padding:22px 32px 32px 0;border-top:1px solid var(--hair)}
+.card:nth-child(even){padding:22px 0 32px 32px;border-left:1px solid var(--hair)}
+.card .micro{margin-bottom:14px;display:flex;align-items:center}
+.card h4{font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-bottom:12px}
+.card p{font-size:15px;line-height:1.55;color:#2A2A2A}
+.card p.q{font-size:17px;font-weight:500;letter-spacing:-.01em;line-height:1.45;border-left:3px solid var(--ink);padding-left:16px;color:var(--ink)}
+.card .src{margin-top:16px;font-size:11px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--mute)}
+
+/* ── SIMULADOR ── */
+.years{display:flex;flex-wrap:wrap;border:1px solid var(--ink);width:max-content;max-width:100%;margin-bottom:40px}
+.years button{
+  background:none;border:0;border-right:1px solid var(--ink);padding:10px 22px;cursor:pointer;
+  font-size:clamp(18px,2.2vw,28px);font-weight:800;letter-spacing:-.04em;transition:background .15s,color .15s;
+}
+.years button:last-child{border-right:0}
+.years button:hover{background:var(--soft)}
+.years button.on{background:var(--ink);color:#fff}
+.sim-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:48px 24px}
+.sim-l{grid-column:span 7}
+.sim-r{grid-column:span 5}
+#sim{width:100%;height:auto;display:block;overflow:visible}
+#sim text{font-family:inherit}
+.reading{margin-top:28px;border-top:2px solid var(--ink);padding-top:12px;display:grid;grid-template-columns:1fr;gap:10px}
+.reading p{font-size:clamp(17px,1.7vw,21px);font-weight:500;line-height:1.35;letter-spacing:-.015em}
+.stat{padding:14px 0 20px;border-top:1px solid var(--ink)}
+.stat:first-child{border-top:2px solid var(--ink)}
+.stat .nm{font-size:15px;font-weight:600;margin:6px 0 2px;letter-spacing:-.01em}
+.stat .big{font-size:clamp(54px,7vw,104px);font-weight:800;letter-spacing:-.06em;line-height:.95;margin:2px 0 14px}
+.bar{height:10px;background:var(--soft);position:relative}
+.bar b{position:absolute;left:0;top:0;bottom:0;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.stat .sub{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:12px;color:var(--mute);font-weight:500}
+.compo{margin-top:6px;padding-top:14px;border-top:1px solid var(--ink)}
+.comp{display:flex;height:34px;margin-top:10px;background:var(--soft)}
+.comp>div{display:flex;align-items:center;padding:0 10px;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;transition:flex .5s}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);margin-top:28px;border-top:1px solid var(--ink)}
+.mini>div{padding:12px 12px 4px 0}
+.mini>div+div{padding-left:12px;border-left:1px solid var(--hair)}
+.mini b{display:block;font-size:clamp(20px,2.2vw,30px);font-weight:800;letter-spacing:-.04em;line-height:1.1;margin:6px 0 2px}
+.mini .s{font-size:11px;color:var(--mute);font-weight:500;line-height:1.3}
+
+/* ── CINTAS ── */
+.chart-block{margin-top:96px}
+.chart-title{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:14px;margin-bottom:28px}
+.chart-title h3{font-size:clamp(22px,2.8vw,38px);font-weight:800;letter-spacing:-.04em;line-height:1;text-transform:uppercase}
+.chart-title p{font-size:13px;color:var(--mute);max-width:460px}
+#ribbon{position:relative}
+#ribbon svg{display:block;font-family:inherit}
+#ribbon .ax{font-size:11px;font-weight:600;fill:#6E6E6E}
+#ribbon .yr{font-size:14px;font-weight:800;fill:#0A0A0A;letter-spacing:-.02em}
+#ribbon .vl{font-size:11px;font-weight:700}
+#ribbon .rl{font-size:12px;font-weight:700;fill:#0A0A0A}
+#ribbon .rv{font-size:12px;font-weight:500;fill:#6E6E6E}
+#rtip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;padding:12px 14px;font-size:12px;min-width:210px;opacity:0;transition:opacity .12s;z-index:5}
+#rtip .h{font-size:20px;font-weight:800;letter-spacing:-.04em;margin-bottom:8px}
+#rtip .r{display:flex;justify-content:space-between;gap:18px;padding:2px 0}
+#rtip .r span:first-child{display:flex;align-items:center}
+#rtip .t{border-top:1px solid rgba(255,255,255,.3);margin-top:6px;padding-top:6px;font-weight:700}
+.foot{font-size:12px;color:var(--mute);margin-top:16px;max-width:760px}
+
+/* ── PARTICIPACIÓN ── */
+.part-row{display:grid;grid-template-columns:70px 1fr 140px;gap:20px;align-items:center;padding:12px 0;border-top:1px solid var(--hair)}
+.part-row:first-child{border-top:1px solid var(--ink)}
+.part-row .y{font-size:24px;font-weight:800;letter-spacing:-.04em}
+.part-row .tr{height:22px;background:var(--soft);position:relative}
+.part-row .tr b{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
+.part-row .tr b.low{background:var(--accent)}
+.part-row .v{text-align:right;font-size:13px;font-weight:600}
+.part-row .v small{display:block;font-size:11px;color:var(--mute);font-weight:500}
+
+/* ── GEOGRAFÍA ── */
+.segbar{display:flex;height:64px;border:1px solid var(--ink)}
+.segbar>div{display:flex;align-items:flex-end;padding:6px 8px;font-size:12px;font-weight:800;letter-spacing:-.01em;border-right:1px solid #fff;min-width:0;overflow:hidden}
+.segbar>div:last-child{border-right:0}
+.segcap{display:flex;justify-content:space-between;margin-top:8px;gap:12px;flex-wrap:wrap}
+.geo{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 32px;margin-top:56px}
+.geo-c{border-top:2px solid var(--ink);padding:14px 0 40px}
+.geo-c .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.geo-c h4{font-size:18px;font-weight:800;letter-spacing:-.025em;line-height:1.1;text-transform:uppercase;max-width:60%}
+.tag{font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:3px 8px;border:1px solid var(--ink);white-space:nowrap}
+.tag.alta{background:var(--accent);border-color:var(--accent);color:#fff}
+.tag.media{background:var(--ink);color:#fff}
+.geo-c .big{font-size:clamp(52px,6vw,84px);font-weight:800;letter-spacing:-.06em;line-height:1;margin:24px 0 4px}
+.geo-c .desc{font-size:15px;line-height:1.5;margin:16px 0 18px;color:#2A2A2A}
+.geo-c ul{list-style:none;border-top:1px solid var(--hair)}
+.geo-c li{font-size:14px;line-height:1.45;padding:9px 0 9px 22px;border-bottom:1px solid var(--hair);position:relative;color:#2A2A2A}
+.geo-c li::before{content:'—';position:absolute;left:0;color:var(--accent);font-weight:700}
+
+/* ── DEBATE ── */
+.dq{border-top:1px solid var(--ink)}
+.dq:last-child{border-bottom:1px solid var(--ink)}
+.dq>button{display:grid;grid-template-columns:72px 1fr 32px;gap:16px;width:100%;text-align:left;background:none;border:0;padding:22px 0;cursor:pointer;align-items:start}
+.dq .no{font-size:30px;font-weight:800;letter-spacing:-.05em;line-height:1;transition:color .15s}
+.dq>button:hover .no,.dq>button[aria-expanded="true"] .no{color:var(--accent)}
+.dq .tt{font-size:clamp(16px,1.6vw,20px);font-weight:600;line-height:1.3;letter-spacing:-.015em}
+.dq .pm{font-size:30px;font-weight:300;line-height:1;text-align:right;transition:transform .25s}
+.dq>button[aria-expanded="true"] .pm{transform:rotate(45deg)}
+.dp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.4,0,.2,1)}
+.dp.open{grid-template-rows:1fr}
+.dp>div{overflow:hidden}
+.dp .in{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;padding:4px 0 32px 88px}
+.dp .a .micro{margin-bottom:10px}
+.dp .a p{font-size:16px;line-height:1.5;color:#2A2A2A}
+.dp .b{background:var(--ink);color:#fff;padding:22px 26px}
+.dp .b .micro{margin-bottom:12px;color:rgba(255,255,255,.55)}
+.dp .b p{font-size:clamp(17px,1.7vw,22px);font-weight:600;line-height:1.3;letter-spacing:-.02em}
+
+/* ── FOOTER ── */
+footer{margin-top:120px;border-top:2px solid var(--ink)}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr auto;gap:32px;align-items:end;padding:56px 0 24px}
+.foot-grid .stmt{font-size:clamp(18px,2vw,26px);font-weight:700;letter-spacing:-.03em;line-height:1.1;max-width:380px}
+.legal{font-size:12px;color:var(--mute);padding:0 0 40px;max-width:640px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1000px){
+  #hdr nav{display:none}
+  .sim-l,.sim-r{grid-column:1/-1}
+  .sec-head .k,.sec-head h2,.sec-head p.sub{grid-column:1/-1}
+  .thesis-grid .lab,.thesis{grid-column:1/-1}
+  .hero-bottom,.foot-grid{grid-template-columns:1fr 1fr}
+  .hero-bottom .bigyear,.foot-grid .bigyear{grid-column:1/-1}
+}
+@media(max-width:760px){
+  .wrap{padding:0 20px}
+  .keys,.cards,.stats3{grid-template-columns:1fr}
+  .stats3>div+div{padding-left:0;border-left:0;border-top:1px solid var(--hair)}
+  .card,.card:nth-child(even){padding:22px 0 28px;border-left:0}
+  .mini{grid-template-columns:1fr 1fr}
+  .mini>div:nth-child(3){padding-left:0;border-left:0}
+  .mini>div:nth-child(n+3){border-top:1px solid var(--hair);margin-top:8px}
+  .dp .in{grid-template-columns:1fr;padding-left:0}
+  .dq>button{grid-template-columns:44px 1fr 24px}
+  .part-row{grid-template-columns:54px 1fr 90px;gap:12px}
+  .hero-row .r{text-align:left}
+  .hero-bottom,.foot-grid{grid-template-columns:1fr}
+  .sec{padding-top:72px}
+  .years button{padding:9px 14px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════ HEADER ══════ -->
+<header id="hdr">
+  <div class="wrap">
+    <div class="in">
+      <span class="micro">Bimodalismo Electoral · PBA</span>
+      <nav class="micro" id="nav" aria-label="Secciones">
+        <a href="#tesis" data-s="tesis">01 Tesis</a>
+        <a href="#dimensiones" data-s="dimensiones">02 Dimensiones</a>
+        <a href="#simulador" data-s="simulador">03 Simulador</a>
+        <a href="#territorio" data-s="territorio">04 Territorio</a>
+        <a href="#debate" data-s="debate">05 Debate</a>
+      </nav>
+      <span class="micro mute">Tonelli · Amábili</span>
+    </div>
+  </div>
+  <div id="prog"><i></i></div>
+</header>
+
+<!-- ══════ HERO ══════ -->
+<section class="wrap hero">
+  <div class="hero-top micro">
+    <span>UBA · Fac. de Ciencias Económicas · Centro RA</span>
+    <span><span class="draft">Borrador</span>&nbsp;&nbsp;Dic. 2025</span>
+  </div>
+
+  <h1>Bimodalismo<br>electoral</h1>
+  <h2>La oferta cambia.<br>La demanda permanece.</h2>
+
+  <div class="hero-row">
+    <div class="l">Tonelli / Amábili / 2025</div>
+    <div class="r">Provincia de Buenos Aires<br>2015 — 2025</div>
+  </div>
+
+  <div class="stats3">
+    <div><b class="num">6</b><span class="micro mute">Elecciones analizadas</span></div>
+    <div><b class="num">76,6M</b><span class="micro mute">Electores en el padrón (suma de las 6 elecciones)</span></div>
+    <div><b class="num">8</b><span class="micro mute">Conclusiones para el debate</span></div>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="stmt">El bimodalismo es la estructura. Los partidos, apenas la oferta.</div>
+    <div class="idx">
+      <a href="#tesis">01 — Tesis</a>
+      <a href="#dimensiones">02 — Dimensiones</a>
+      <a href="#simulador">03 — Simulador</a>
+      <a href="#territorio">04 — Territorio</a>
+      <a href="#debate">05 — Debate</a>
+    </div>
+    <div class="bigyear num">2025</div>
+  </div>
+</section>
+
+<!-- ══════ 01 TESIS ══════ -->
+<section class="wrap sec" id="tesis">
+  <div class="sec-head">
+    <div class="k">01 — Marco epistemológico</div>
+    <h2>El bimodalismo como constante subyacente</h2>
+  </div>
+
+  <div class="thesis-grid">
+    <div class="lab micro mute">Tesis central</div>
+    <p class="thesis">
+      El comportamiento electoral de la PBA no está signado por una volatilidad caótica. Se rige por un <span class="acc">sistema bimodal</span> profundamente arraigado en la estructura social de clase y la identidad política. Las crisis no rompen esta estructura: suspenden el voto estratégico, fragmentando internamente al oficialismo. El ascenso de La Libertad Avanza no disuelve el bimodalismo, sino que representa la cooptación del polo no-peronista, beneficiada por un ausentismo popular récord.
+    </p>
+  </div>
+
+  <div class="keys">
+    <div><p class="micro" style="color:var(--accent)">A — Demanda estable</p><p>El elector bonaerense vota por identidades de clase que no se cruzan ideológicamente entre polos.</p></div>
+    <div><p class="micro" style="color:var(--accent)">B — Efecto de crisis</p><p>La crisis suspende la coordinación táctica y fragmenta al oficialismo en lugar de generar trasvasamiento neto.</p></div>
+    <div><p class="micro" style="color:var(--accent)">C — Ciclo de cooptación</p><p>El mileísmo se consolida no rompiendo el bimodalismo, sino hegemonizando el polo no-peronista.</p></div>
+  </div>
+</section>
+
+<!-- ══════ 02 DIMENSIONES ══════ -->
+<section class="wrap sec" id="dimensiones">
+  <div class="sec-head">
+    <div class="k">02 — Dimensiones de discusión</div>
+    <h2>Cuatro lentes para leer el sistema</h2>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="panel" role="tabpanel"></div>
+</section>
+
+<!-- ══════ 03 SIMULADOR ══════ -->
+<section class="wrap sec" id="simulador">
+  <div class="sec-head">
+    <div class="k">03 — Herramienta pedagógica</div>
+    <h2>Simulador de distribución bimodal</h2>
+    <p class="sub">Elegí un año para ver cómo se reparte el electorado entre los dos modos y qué queda para las terceras vías.</p>
+  </div>
+
+  <div class="years" id="years" role="group" aria-label="Año electoral"></div>
+
+  <div class="sim-grid">
+    <div class="sim-l">
+      <svg id="sim" viewBox="0 0 640 372" role="img" aria-label="Distribución bimodal del electorado bonaerense">
+        <title>Distribución bimodal del electorado bonaerense</title>
+        <g id="sim-grid"></g>
+        <line id="sim-mid" stroke="#0A0A0A" stroke-opacity=".25" stroke-dasharray="3 4"/>
+        <path id="aT" fill="#12A150" fill-opacity=".18"/>
+        <path id="lT" fill="none" stroke="#12A150" stroke-width="2"/>
+        <path id="aP" fill="#1F4BFF" fill-opacity=".14"/>
+        <path id="lP" fill="none" stroke="#1F4BFF" stroke-width="3"/>
+        <path id="aN" fill="#7A3CFF" fill-opacity=".14"/>
+        <path id="lN" fill="none" stroke="#7A3CFF" stroke-width="3"/>
+        <line id="drop-p" stroke="#1F4BFF" stroke-width="1"/>
+        <line id="drop-n" stroke="#7A3CFF" stroke-width="1"/>
+        <rect id="dP" width="10" height="10" fill="#1F4BFF"/>
+        <rect id="dN" width="10" height="10" fill="#7A3CFF"/>
+        <text id="tP" font-size="34" font-weight="800" text-anchor="middle" fill="#1F4BFF" letter-spacing="-1.5"></text>
+        <text id="tN" font-size="34" font-weight="800" text-anchor="middle" fill="#7A3CFF" letter-spacing="-1.5"></text>
+        <text id="tT" font-size="14" font-weight="800" text-anchor="middle" fill="#12A150"></text>
+        <g id="sim-axis"></g>
+      </svg>
+
+      <div class="reading">
+        <span class="micro mute">Lectura — <span id="ytitle" style="color:var(--accent)">Elecciones 2025</span></span>
+        <p id="interp"></p>
+      </div>
+    </div>
+
+    <div class="sim-r">
+      <div class="stat">
+        <div class="micro"><i class="sq" style="background:var(--p)"></i>Modo peronista</div>
+        <div class="nm" id="p-name"></div>
+        <div class="big num" id="p-pct"></div>
+        <div class="bar"><b id="p-bar" style="background:var(--p)"></b></div>
+        <div class="sub num"><span id="p-votos"></span><span id="p-tot"></span></div>
+      </div>
+      <div class="stat">
+        <div class="micro"><i class="sq" style="background:var(--lla)"></i>Modo no-peronista</div>
+        <div class="nm" id="n-name"></div>
+        <div class="big num" id="n-pct"></div>
+        <div class="bar"><b id="n-bar" style="background:var(--lla)"></b></div>
+        <div class="sub num"><span id="n-votos"></span><span id="n-tot"></span></div>
+      </div>
+      <div class="compo">
+        <div class="micro mute">Composición interna del modo no-peronista</div>
+        <div class="comp" id="comp"></div>
+      </div>
+      <div class="mini">
+        <div><span class="micro"><i class="sq" style="background:var(--otros)"></i>Terceras</span><b class="num" id="t-pct"></b><span class="s" id="t-lab"></span></div>
+        <div><span class="micro"><i class="sq" style="background:var(--fit)"></i>Izquierda</span><b class="num" id="i-pct"></b><span class="s" id="i-lab"></span></div>
+        <div><span class="micro">Participación</span><b class="num" id="part-pct"></b><span class="s">sobre el padrón</span></div>
+        <div><span class="micro">Blanco + nulo</span><b class="num" id="bn-pct"></b><span class="s">votos emitidos</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cintas -->
+  <div class="chart-block">
+    <div class="chart-title">
+      <h3>Evolución de coaliciones · 2015—2025</h3>
+      <p>Los dos modos quedan en los extremos de cada columna. Pasá el cursor por el gráfico para ver los valores de cada elección.</p>
+    </div>
+    <div id="ribbon"><div id="rsvg"></div><div id="rtip"></div></div>
+    <p class="foot">Cada columna está normalizada a 100% para poder comparar las cintas; los valores dentro de las bandas y en el tooltip son los porcentajes originales, que en la fuente se calculan sobre bases distintas (suman entre 96% y 110% según el año). En 2025 el PRO bonaerense se integra a la lista de LLA, por eso Juntos deja de aparecer como espacio separado.</p>
+  </div>
+
+  <!-- Participación -->
+  <div class="chart-block">
+    <div class="chart-title">
+      <h3>Participación y ausentismo</h3>
+      <p>El ausentismo popular es la variable silenciosa de la tesis. La participación cae de forma sostenida desde 2019 y marca su piso en 2025.</p>
+    </div>
+    <div id="part"></div>
+  </div>
+</section>
+
+<!-- ══════ 04 TERRITORIO ══════ -->
+<section class="wrap sec" id="territorio">
+  <div class="sec-head">
+    <div class="k">04 — Estudio de caso · Secciones electorales</div>
+    <h2>Heterogeneidad territorial</h2>
+    <p class="sub">Las cinco agrupaciones de secciones clave, ordenadas por peso en el padrón bonaerense.</p>
+  </div>
+  <div class="segbar" id="segbar"></div>
+  <div class="segcap micro mute"><span>Peso en el padrón (ancho proporcional)</span><span>Rojo = pobreza alta</span></div>
+  <div class="geo" id="geo"></div>
+</section>
+
+<!-- ══════ 05 DEBATE ══════ -->
+<section class="wrap sec" id="debate">
+  <div class="sec-head">
+    <div class="k">05 — Espacio pedagógico · Seminario de posgrado</div>
+    <h2>Guía de debate: 8 conclusiones</h2>
+    <p class="sub">Desplegá una conclusión para ver su interpretación y la pregunta que dispara la discusión.</p>
+  </div>
+  <div id="debate"></div>
+</section>
+
+<!-- ══════ FOOTER ══════ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="stmt">La estructura crea orden. El orden se llama bimodalismo.</div>
+      <div class="idx">
+        <a href="#tesis">01 — Tesis</a>
+        <a href="#dimensiones">02 — Dimensiones</a>
+        <a href="#simulador">03 — Simulador</a>
+        <a href="#territorio">04 — Territorio</a>
+        <a href="#debate">05 — Debate</a>
+      </div>
+      <div class="bigyear num">2025</div>
+    </div>
+    <p class="legal">© 2025 Prof. Luis Tonelli &amp; Lic. Nicolás Amábili · Universidad de Buenos Aires · Centro RA. Borrador de trabajo para debate académico en ámbitos de posgrado y doctorado. Prohibida su reproducción masiva sin consentimiento explícito de los autores.</p>
+  </div>
+</footer>
+
+<script>
+/* ═════════════ DATOS ═════════════ */
+const STATS = [
+  { year:2015, peronismoPct:37.28, peronismoLabel:"Frente para la Victoria", peronismoVotos:3354619,
+    noPeronismoPct:33.75, noPeronismoLabel:"Cambiemos", noPeronismoVotos:3037552,
+    juntosPct:33.75, llaPct:0, tercerasPct:20.98, tercerasLabel:"UNA (Massa)",
+    izquierdaPct:3.53, izquierdaLabel:"Progresistas",
+    participacionPct:82.78, blancoPct:8.12, nuloPct:0.54, electores:11902147 },
+  { year:2017, peronismoPct:36.28, peronismoLabel:"Unidad Ciudadana", peronismoVotos:3383114,
+    noPeronismoPct:42.15, noPeronismoLabel:"Cambiemos", noPeronismoVotos:3930406,
+    juntosPct:42.15, llaPct:0, tercerasPct:11.03, tercerasLabel:"1País (Massa)",
+    izquierdaPct:5.10, izquierdaLabel:"FIT + Otros",
+    participacionPct:78.86, blancoPct:3.65, nuloPct:0.70, electores:12363057 },
+  { year:2019, peronismoPct:52.64, peronismoLabel:"Frente de Todos", peronismoVotos:5113359,
+    noPeronismoPct:37.77, noPeronismoLabel:"Juntos por el Cambio", noPeronismoVotos:3668580,
+    juntosPct:37.77, llaPct:0, tercerasPct:6.01, tercerasLabel:"Consenso Federal",
+    izquierdaPct:3.59, izquierdaLabel:"FIT Unidad",
+    participacionPct:82.02, blancoPct:5.70, nuloPct:0.619, electores:12641013 },
+  { year:2021, peronismoPct:38.59, peronismoLabel:"Frente de Todos", peronismoVotos:3444446,
+    noPeronismoPct:47.27, noPeronismoLabel:"Juntos + Avanza Libertad", noPeronismoVotos:4220186,
+    juntosPct:39.77, llaPct:7.50, tercerasPct:4.36, tercerasLabel:"Vamos con Vos",
+    izquierdaPct:6.82, izquierdaLabel:"FIT Unidad",
+    participacionPct:72.33, blancoPct:3.13, nuloPct:1.11, electores:12888231 },
+  { year:2023, peronismoPct:43.71, peronismoLabel:"Unión por la Patria", peronismoVotos:4094665,
+    noPeronismoPct:51.96, noPeronismoLabel:"Juntos + La Libertad Avanza", noPeronismoVotos:4865791,
+    juntosPct:26.53, llaPct:25.43, tercerasPct:0, tercerasLabel:"—",
+    izquierdaPct:4.33, izquierdaLabel:"FIT Unidad",
+    participacionPct:70.60, blancoPct:9.51, nuloPct:0.59, electores:13261172 },
+  { year:2025, peronismoPct:41.10, peronismoLabel:"Frente Patria (Peronismo)", peronismoVotos:3620634,
+    noPeronismoPct:41.43, noPeronismoLabel:"La Libertad Avanza", noPeronismoVotos:3649988,
+    juntosPct:0, llaPct:41.43, tercerasPct:5.24, tercerasLabel:"Propuesta Federal + Unidas",
+    izquierdaPct:5.03, izquierdaLabel:"FIT Unidad",
+    participacionPct:67.58, blancoPct:1.16, nuloPct:2.32, electores:13506058 }
+];
+const SIM_DESCRIPTIONS = {
+  2015:"En 2015 se aprecia el bicoalicionalismo clásico: Massa captura casi el 21% como tercera vía competitiva, antes de ser licuado en ciclos subsecuentes.",
+  2017:"Máxima concentración bipolar: Cambiemos unifica el polo no-peronista (42,15%) mientras el kirchnerismo se repliega ordenadamente (36,28%). Las terceras opciones colapsan.",
+  2019:"El punto más alto del peronismo. Unificado tras la estrategia Cristina-Alberto, el FdT absorbe la avenida de Massa y aplasta con 52,64%. Juntos resiste en su base del 37%.",
+  2021:"La debacle pospandemia. El peronismo pierde 1,6M de votos (38,59%). No hay conversión ideológica; el descontento popular produce abstención estructural, no trasvasamiento.",
+  2023:"El batacazo de Milei. El estanque no-peronista se fractura: JxC 26,5% y LLA 25,4%. Esta fragmentación le permite al peronismo (43,71%) salir ganador relativo.",
+  2025:"La consumación de la cooptación. LLA absorbe al PRO bonaerense (41,43%) en empate virtual con el peronismo (41,10%). El bimodalismo sigue intacto."
+};
+const RIBBON = [
+  {year:2015,peronismo:37.28,jxc:33.75,lla:0,fit:3.53,otros:20.98,blancoNulo:8.66},
+  {year:2017,peronismo:36.28,jxc:42.15,lla:0,fit:5.10,otros:11.03,blancoNulo:4.35},
+  {year:2019,peronismo:52.64,jxc:37.77,lla:0,fit:3.59,otros:6.01,blancoNulo:6.32},
+  {year:2021,peronismo:38.59,jxc:39.77,lla:7.50,fit:6.82,otros:4.36,blancoNulo:4.24},
+  {year:2023,peronismo:43.71,jxc:26.53,lla:25.43,fit:4.33,otros:0,blancoNulo:10.10},
+  {year:2025,peronismo:41.10,jxc:0,lla:41.43,fit:5.03,otros:5.24,blancoNulo:3.48}
+];
+const TABS = [
+  {id:'fundamentos', t:'Fundamentos teóricos', s:'Bimodalismo y coordinación estratégica de la oferta', items:[
+    {ty:'def', tag:'Definición formal', h:'Bimodalismo y oligopolio electoral', p:'Configuración del espacio electoral en dos polos estables y mutuamente excluyentes. Funciona como oligopolio de oferta donde las reglas institucionales reducen las opciones viables, forzando la aglutinación estratégica.', src:'Coordinación estratégica — Gary Cox'},
+    {ty:'cita', tag:'Cita textual', h:'Correlación de clase e identidad', q:'“Los votantes de los estratos más altos tienden a no votar a candidatos que expresan la identidad peronista; los estratos más populares tienden a no votar a quienes expresan la identidad no peronista.”', src:'Pág. 2, documento de trabajo'},
+    {ty:'key', tag:'Keypoint analítico', h:'Suspensión del voto estratégico', p:'Las crisis de efectividad gubernamental producen un efecto fragmentador de la oferta del oficialismo. La crisis suspende el voto estratégico de los leales, quienes buscan variantes en su propio espectro o se abstienen.', src:'Mecanismo causal de las crisis de hegemonía'},
+    {ty:'dato', tag:'Dato clave · Ley de Duverger', h:'La trampa de las terceras vías', p:'El voto estratégico funciona históricamente como un “cementerio de terceras opciones”. Las fuerzas que emergen como “la ancha avenida del centro” terminan desgastadas y absorbidas por la atracción centrífuga de los dos modos.', src:'Coordinación estratégica — Gary Cox'}
+  ]},
+  {id:'cronologia', t:'Evolución histórica', s:'Del bipartidismo al bicoalicionalismo y sus escisiones (1983–2015)', items:[
+    {ty:'def', tag:'Proceso clave', h:'De bipartidismo a bicoalicionalismo', p:'Transición del sistema UCR/PJ hacia alianzas cambiantes que, a pesar de su fragmentación nominal, siguen preservando la división bimodal profunda de la sociedad bonaerense.', src:'Análisis histórico-institucional de la democracia'},
+    {ty:'key', tag:'Hitos históricos', h:'Escisiones de contención interna', p:'El FREPASO (1994) y el Frente Renovador (2013) canalizaron descontento sin obligar a votar al polo opuesto. El FREPASO comenzó como tercera vía peronista, pasó por La Alianza y se fusionó finalmente en el polo no-peronista.', src:'Trayectoria de la tercera fuerza'},
+    {ty:'cita', tag:'Cita textual', h:'Pesca en los estanques de pertenencia', q:'“Pese al eslogan del ‘que se vayan todos’ en 2003, la oferta electoral muestra candidatos que ‘pescan’ votos en sus estanques de pertenencia. No hay fuerzas que trasciendan su modo de origen.”', src:'Pág. 13, escenario pos-2001'},
+    {ty:'dato', tag:'Análisis coyuntural (2009)', h:'La estrategia de De Narváez', p:'El triunfo de Unión PRO en 2009 se sustentó en una estrategia fragmentadora: incorporar cuadros peronistas a una lista de centroderecha no-peronista, bloqueando la unificación del oficialismo kirchnerista.', src:'Legislativas 2009, PBA'}
+  ]},
+  {id:'territorio', t:'Geografía electoral', s:'La heterogeneidad interna de la PBA y su peso decisivo', items:[
+    {ty:'def', tag:'Demarcación territorial', h:'La provincia como distrito clave', p:'La PBA se justifica como caso de estudio por su relevancia como distrito político central, su impacto estructural en las elecciones nacionales y su profunda heterogeneidad socio-económica.', src:'Metodología de estudio de caso'},
+    {ty:'key', tag:'Comportamiento geográfico', h:'La Tercera Sección: bastión inexpugnable', p:'Casi 5 millones de electores con los mayores índices de pobreza estructural. Núcleo irreductible del peronismo que resiste incluso las peores debacles nacionales del espacio.', src:'Dinámica territorial de pobreza y voto'},
+    {ty:'dato', tag:'Dato de secciones', h:'Primera y Segunda: el eje cambiante', p:'La Primera Sección (4,8M electores) y la Segunda (630K) se diferencian por su propensión a favorecer opciones no-peronistas, habiendo consagrado ganador a Cambiemos en su debut en 2015.', src:'Análisis regional de densidad electoral'},
+    {ty:'cita', tag:'Cita textual', h:'Volatilidad de las secciones del interior', q:'“¿No es relevante señalar... donde llamativamente gana Fuerza Patria en distritos como Junín y Pergamino, y en las nacionales el voto no peronista vuelve corriendo a su raíz modal?”', src:'Pág. 21, Cuarta y Quinta Sección 2025'}
+  ]},
+  {id:'ciclo-milei', t:'El ciclo Milei', s:'Blitzkrieg virtual y reconfiguración del polo no-peronista (2021–2025)', items:[
+    {ty:'cita', tag:'Cita textual', h:'La irrupción de LLA en 2021', q:'“Lo que es nuevo en el ciclo de Milei es la capacidad de LLA de combinar la atracción de jóvenes no peronistas de clase media con la seducción de votantes populares hastiados del kirchnerismo.”', src:'Análisis ciclo 2021–2025'},
+    {ty:'def', tag:'Concepto sociopolítico', h:'El Blitzkrieg virtual', p:'Penetración y conquista relámpago de adhesiones a través del espacio virtual, eludiendo la construcción tradicional de aparatos partidarios. Permite conquistar electorados completos de forma directa y asimétrica.', src:'Lógica de las terceras fuerzas exitosas'},
+    {ty:'key', tag:'Reconfiguración de poder', h:'Absorción y cooptación del PRO', p:'LLA concreta en 2025 una peculiar alianza con el PRO bonaerense. Lejos de un acuerdo simétrico de cúpulas, refleja una cooptación territorial de las bases y cuadros del PRO, dirigida por Karina Milei y Sebastián Pareja.', src:'Consumación electoral 2025'},
+    {ty:'dato', tag:'Dato estructural', h:'El ausentismo como factor clave', p:'El ausentismo mutó de ser un privilegio de clases acomodadas a un fenómeno de abstención estructural en clases populares, vaciando de votos al peronismo kirchnerista en sus propios bastiones.', src:'Pág. 30, Conclusión 6'}
+  ]}
+];
+const TYPE_COL = {def:'#7A3CFF', cita:'#FF3B00', key:'#12A150', dato:'#1F4BFF'};
+const GEO = [
+  {code:'1ª', n:'Primera Sección', v:4.8, pad:'4.800.000', big:'4,8M', pov:'media', povT:'Pobreza media', bg:'#0A0A0A', fg:'#fff',
+   d:'Históricamente propensa a Cambiemos/Juntos. En 2025 consolidó el avance libertario en zonas periféricas de clase media.',
+   b:['Representa el 36% del padrón total bonaerense.','Vulnerable al voto castigo de clase media periferia norte y oeste.','Funciona como termómetro del humor económico nacional.']},
+  {code:'2ª', n:'Segunda Sección', v:0.63, pad:'630.000', big:'630K', pov:'baja', povT:'Pobreza baja', bg:'#6E6E6E', fg:'#fff',
+   d:'Perfil fuertemente agrario e industrial intermedio. El voto rural migró masivamente del radicalismo hacia LLA en 2025.',
+   b:['Compuesta por el norte agrícola de la provincia.','Correlación fuerte: conflicto agrario → identidad no-peronista (desde la 125, 2008).','Elevada participación histórica vs. áreas urbanas críticas.']},
+  {code:'3ª', n:'Tercera Sección', v:5.0, pad:'5.000.000', big:'5,0M', pov:'alta', povT:'Pobreza alta', bg:'#FF3B00', fg:'#fff',
+   d:'Baluarte del peronismo. El mayor distrito electoral del país. Sufrió el ausentismo popular récord de 2021, decolorando su hegemonía histórica.',
+   b:['Distrito electoral más numeroso y decisivo del país.','Retención de votos aquí compensa derrotas en el interior.','Un millón de ausentes en 2021 explica la derrota del FdT.']},
+  {code:'4ª–5ª', n:'Cuarta y Quinta Sección', v:1.8, pad:'1.800.000 (conjunto)', big:'1,8M', pov:'baja', povT:'Pobreza baja', bg:'#A8A8A8', fg:'#0A0A0A',
+   d:'Registraron un standby bimodal en provinciales de sept. 2025 (Junín, Pergamino), para luego volver al modo no-peronista en las nacionales.',
+   b:['Electorado con fuerte peso del sector primario.','El “Tax Holiday” de 2025 amortiguó reclamos temporalmente.','Las nacionales ratificaron la matriz bimodal subyacente.']},
+  {code:'6ª–8ª', n:'Sexta, Séptima y Octava', v:1.55, pad:'1.550.000 (conjunto)', big:'1,55M', pov:'baja', povT:'Pobreza baja', bg:'#D4D4D4', fg:'#0A0A0A',
+   d:'Históricamente dominadas por Cambiemos y el radicalismo. En 2025 LLA hegemonizó el espacio tras la cooptación orgánica del PRO bonaerense.',
+   b:['La Octava (La Plata, 600K): fuerte peso universitario y de administración pública.','Bahía Blanca y Olavarría consolidaron el pase masivo PRO → LLA.','Cooptación territorial liderada por Karina Milei y Sebastián Pareja.']}
+];
+const DEBATE = [
+  {t:'El electorado de la PBA exhibe más continuidades que rupturas. Se evidencian dos modos correlacionados con clase social e identidades históricas del radicalismo y peronismo.',
+   i:'Existe un anclaje sociopolítico estable. Las identidades partidarias mutan en sus siglas o marcas de fantasía, pero el electorado decodifica estas marcas para seguir expresando preferencias estables según su pertenencia de clase.',
+   q:'¿Sigue siendo la clase social el predictor principal del comportamiento electoral bonaerense, o la mediatización digital y la precariedad laboral informal han creado nuevas ‘identidades líquidas’ que simulan el bimodalismo clásico?'},
+  {t:'Las crisis, las redes sociales y el ascenso de la antipolítica afectaron el dominio bipartidista, pero la dispersión no alteró considerablemente la distribución bimodal del electorado.',
+   i:'Las nuevas tecnologías aceleran la personalización de la política y el descrédito de los partidos, pero la oferta electoral se reestructura de forma centrípeta en dos polos competitivos por razones de coordinación colectiva.',
+   q:'¿La ‘antipolítica’ representa una ruptura real del sistema o es meramente un repertorio discursivo para colonizar y hegemonizar uno de los dos modos preexistentes?'},
+  {t:'La continuidad del bimodalismo no debe confundirse con la de los actores partidarios. Un modo puede estar fragmentado o unificado, e incluso surgen fuerzas que pretenden trascender la bimodalidad.',
+   i:'El bimodalismo es una variable del electorado (demanda), mientras que los partidos son de oferta. La oferta puede fragmentarse tácticamente, pero el elector responde con voto estratégico que castiga a los terceros en disputas cruciales.',
+   q:'Bajo la coordinación estratégica de Cox, ¿cuáles son los incentivos institucionales específicos de las PASO bonaerenses para unificar o fragmentar la oferta dentro de cada uno de los dos modos?'},
+  {t:'Las crisis del peronismo en el Ejecutivo nacional fueron caldo de cultivo para el faccionalismo del modo peronista, contrastando con la estabilidad de la fuerza dominante en el polo no-peronista.',
+   i:'El peronismo en el poder tiende a faccionalizarse ante la pérdida de efectividad económica. En contraste, el modo no-peronista tiende a disciplinar y concentrar sus votos de manera más uniforme.',
+   q:'¿Por qué el modo peronista tiene incentivos estructurales a la fragmentación interna ante la crisis, mientras que el modo no-peronista opera con disciplina estratégica más rígida frente al oficialismo peronista?'},
+  {t:'Los cambios electorales significativos no provienen de un trasvasamiento neto de votos del modo peronista al no-peronista, sino de la fragmentación interna del modo en crisis.',
+   i:'Es el hallazgo empírico clave: un votante peronista defraudado casi nunca votará a la centroderecha no-peronista. Prefiere abstenerse, votar en blanco o apoyar un desprendimiento disidente. Las elecciones se ganan o pierden por dinámicas internas del modo.',
+   q:'Si las elecciones se definen por la fragmentación interna de un polo y no por el trasvasamiento, ¿cuáles son los límites estratégicos de un discurso moderado que busca convencer al ‘votante medio’?'},
+  {t:'En 2021, el triunfo de JxC se dio porque el pronunciado ausentismo afectó principalmente al FdT. El ausentismo comenzó a convertirse en un elemento estructural en sectores de menores recursos.',
+   i:'La abstención dejó de ser un comportamiento selectivo de clases medias-altas y se convirtió en la principal herramienta de desencanto de los sectores populares, generando un vacío masivo en el bastión histórico peronista.',
+   q:'¿Cuáles son las consecuencias de largo plazo de un ausentismo popular estructural para la legitimidad democrática en distritos con alta pobreza? ¿Implica una transición hacia un modelo de exclusión electoral pasiva?'},
+  {t:'En 2025, La Libertad Avanza pasó a ocupar exactamente el espacio de JxC, tanto territorial como socialmente, completando su transición de fuerza transversal a actor institucionalizado del polo no-peronista.',
+   i:'LLA nació como fuerza transversal de protesta líquida y culminó devorando orgánica, territorial y socialmente a la base electoral de centroderecha clásica (PRO y parte de la UCR), estableciéndose como nuevo líder del modo no-peronista.',
+   q:'La mutación de LLA de fuerza ‘líquido-gaseosa’ (2023) a actor territorial institucionalizado (2025), ¿fortalece la gobernabilidad o debilita la mística antipolítica que le dio origen?'},
+  {t:'Un escenario donde LLA consolide una pata popular-peronista (según Mora y Araujo) es tan posible como uno de fragmentación según sea su suerte en el gobierno.',
+   i:'La evolución de la oferta libertaria depende de los resultados de su gestión. Un éxito relativo podría consolidar un partido de centro-derecha de masas popular-conservador, rompiendo los límites sociológicos tradicionales del no-peronismo.',
+   q:'Al analizar el modelo de Mora y Araujo de partidos populares-conservadores, ¿cuenta LLA con la capacidad territorial para amalgamar la elite económica con sectores populares informales sin el auxilio de la estructura del PJ bonaerense?'}
+];
+
+/* ═════════════ HELPERS ═════════════ */
+const $ = id => document.getElementById(id);
+const f2 = v => v.toFixed(2).replace('.', ',') + '%';
+const f1 = v => v.toFixed(1).replace('.', ',') + '%';
+const nf = n => n.toLocaleString('es-AR');
+const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ═════════════ TABS ═════════════ */
+function renderTabs(){
+  $('tabs').innerHTML = TABS.map((t,i)=>
+    `<button role="tab" id="tb-${t.id}" aria-selected="${i===0}" onclick="switchTab('${t.id}')"><span class="micro n num">0${i+1}</span><span class="micro">${t.t}</span></button>`
+  ).join('');
+  switchTab(TABS[0].id);
+}
+function switchTab(id){
+  const t = TABS.find(x=>x.id===id);
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected', b.id==='tb-'+id));
+  $('panel').innerHTML =
+    `<div class="panel-head"><h3>${t.t}</h3><p>${t.s}</p></div>
+     <div class="cards">${t.items.map(it=>`
+       <article class="card">
+         <div class="micro"><i class="sq" style="background:${TYPE_COL[it.ty]}"></i>${it.tag}</div>
+         <h4>${it.h}</h4>
+         ${it.q ? `<p class="q">${it.q}</p>` : `<p>${it.p}</p>`}
+         <div class="src">· ${it.src}</div>
+       </article>`).join('')}</div>`;
+}
+
+/* ═════════════ SIMULADOR ═════════════ */
+const SVG = {x0:44, x1:624, y0:30, y1:310, max:60};
+const sy = v => SVG.y1 - (v/SVG.max)*(SVG.y1-SVG.y0);
+const sw = SVG.x1 - SVG.x0;
+const CP = .24, CN = .76, CT = .5, SIG = .1, SIGT = .055;
+let cur = {p:0,n:0,t:0}, raf = null, currentYear = 2025;
+
+function initSim(){
+  let g = '';
+  [0,20,40,60].forEach(v=>{
+    g += `<line x1="${SVG.x0}" x2="${SVG.x1}" y1="${sy(v)}" y2="${sy(v)}" stroke="#0A0A0A" stroke-opacity="${v===0?1:.12}" stroke-width="${v===0?1.5:1}"/>
+          <text x="0" y="${sy(v)+4}" font-size="11" font-weight="600" fill="#6E6E6E">${v}%</text>`;
+  });
+  $('sim-grid').innerHTML = g;
+  const mid = SVG.x0 + sw*CT;
+  const m = $('sim-mid'); m.setAttribute('x1',mid); m.setAttribute('x2',mid); m.setAttribute('y1',SVG.y0-6); m.setAttribute('y2',SVG.y1);
+}
+function gauss(amp, c, s){
+  const N = 140; let pts = [];
+  for(let i=0;i<=N;i++){
+    const x = i/N, v = amp*Math.exp(-Math.pow(x-c,2)/(2*s*s));
+    pts.push([SVG.x0 + sw*x, sy(v)]);
+  }
+  const line = 'M' + pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
+  return {line, area: line + ` L${SVG.x1} ${SVG.y1} L${SVG.x0} ${SVG.y1} Z`};
+}
+function drawSim(v){
+  const P = gauss(v.p, CP, SIG), N = gauss(v.n, CN, SIG), T = gauss(v.t, CT, SIGT);
+  $('lP').setAttribute('d', P.line); $('aP').setAttribute('d', P.area);
+  $('lN').setAttribute('d', N.line); $('aN').setAttribute('d', N.area);
+  $('lT').setAttribute('d', T.line); $('aT').setAttribute('d', T.area);
+  const xp = SVG.x0+sw*CP, xn = SVG.x0+sw*CN, xt = SVG.x0+sw*CT;
+  const yp = sy(v.p), yn = sy(v.n), yt = sy(v.t);
+  $('dP').setAttribute('x', xp-5); $('dP').setAttribute('y', yp-5);
+  $('dN').setAttribute('x', xn-5); $('dN').setAttribute('y', yn-5);
+  [['drop-p',xp,yp],['drop-n',xn,yn]].forEach(([id,x,y])=>{const l=$(id);l.setAttribute('x1',x);l.setAttribute('x2',x);l.setAttribute('y1',y+5);l.setAttribute('y2',SVG.y1);l.setAttribute('stroke-opacity',.35);l.setAttribute('stroke-dasharray','2 3');});
+  const tP = $('tP'), tN = $('tN'), tT = $('tT');
+  tP.setAttribute('x', xp); tP.setAttribute('y', yp-16); tP.textContent = f1(v.p);
+  tN.setAttribute('x', xn); tN.setAttribute('y', yn-16); tN.textContent = f1(v.n);
+  tT.setAttribute('x', xt); tT.setAttribute('y', yt-10);
+  tT.textContent = v.t > 1.2 ? f1(v.t) : '';
+  $('dP').style.display = $('dN').style.display = '';
+}
+function animateTo(target){
+  if(raf) cancelAnimationFrame(raf);
+  const s = {...cur}, t0 = performance.now(), dur = reduced ? 0 : 650;
+  (function step(now){
+    const k = dur ? Math.min(1,(now-t0)/dur) : 1, e = 1 - Math.pow(1-k,3);
+    cur.p = s.p+(target.p-s.p)*e; cur.n = s.n+(target.n-s.n)*e; cur.t = s.t+(target.t-s.t)*e;
+    drawSim(cur);
+    if(k<1) raf = requestAnimationFrame(step);
+  })(performance.now());
+}
+function setAxis(d){
+  const y = SVG.y1 + 26, y2 = SVG.y1 + 44;
+  const X = c => SVG.x0 + sw*c;
+  $('sim-axis').innerHTML =
+    `<text x="${X(CP)}" y="${y}" font-size="12" font-weight="800" text-anchor="middle" fill="#1F4BFF" letter-spacing=".4">MODO PERONISTA</text>
+     <text x="${X(CP)}" y="${y2}" font-size="12" font-weight="500" text-anchor="middle" fill="#6E6E6E">${d.peronismoLabel}</text>
+     <text x="${X(CT)}" y="${y}" font-size="12" font-weight="800" text-anchor="middle" fill="#6E6E6E" letter-spacing=".4">CENTRO</text>
+     <text x="${X(CT)}" y="${y2}" font-size="12" font-weight="500" text-anchor="middle" fill="#6E6E6E">${d.tercerasPct>1?d.tercerasLabel:''}</text>
+     <text x="${X(CN)}" y="${y}" font-size="12" font-weight="800" text-anchor="middle" fill="#7A3CFF" letter-spacing=".4">MODO NO-PERONISTA</text>
+     <text x="${X(CN)}" y="${y2}" font-size="12" font-weight="500" text-anchor="middle" fill="#6E6E6E">${d.noPeronismoLabel}</text>`;
+}
+function changeSimYear(year){
+  currentYear = year;
+  const d = STATS.find(x=>x.year===year); if(!d) return;
+  document.querySelectorAll('#years button').forEach(b=>b.classList.toggle('on', +b.dataset.y===year));
+  $('ytitle').textContent = 'Elecciones ' + year;
+  $('interp').textContent = SIM_DESCRIPTIONS[year] || '';
+  $('p-name').textContent = d.peronismoLabel;
+  $('p-pct').textContent = f2(d.peronismoPct);
+  $('p-bar').style.width = d.peronismoPct + '%';
+  $('p-votos').textContent = nf(d.peronismoVotos) + ' votos';
+  $('p-tot').textContent = 'de ' + nf(d.electores) + ' electores';
+  $('n-name').textContent = d.noPeronismoLabel;
+  $('n-pct').textContent = f2(d.noPeronismoPct);
+  $('n-bar').style.width = d.noPeronismoPct + '%';
+  $('n-votos').textContent = nf(d.noPeronismoVotos) + ' votos';
+  $('n-tot').textContent = 'de ' + nf(d.electores) + ' electores';
+  // composición
+  let comp = '';
+  if(d.llaPct>0 && d.juntosPct>0){
+    comp = `<div style="flex:${d.juntosPct};background:var(--jxc);color:#0A0A0A">JxC ${f1(d.juntosPct)}</div><div style="flex:${d.llaPct};background:var(--lla);color:#fff">LLA ${f1(d.llaPct)}</div>`;
+  } else if(d.llaPct>0){
+    comp = `<div style="flex:1;background:var(--lla);color:#fff">La Libertad Avanza ${f1(d.llaPct)}</div>`;
+  } else {
+    comp = `<div style="flex:1;background:var(--jxc);color:#0A0A0A">${d.noPeronismoLabel} ${f1(d.juntosPct)}</div>`;
+  }
+  $('comp').innerHTML = comp;
+  $('t-pct').textContent = d.tercerasPct>0 ? f2(d.tercerasPct) : '—';
+  $('t-lab').textContent = d.tercerasLabel;
+  $('i-pct').textContent = f2(d.izquierdaPct);
+  $('i-lab').textContent = d.izquierdaLabel;
+  $('part-pct').textContent = f2(d.participacionPct);
+  $('bn-pct').textContent = f2(d.blancoPct + d.nuloPct);
+  setAxis(d);
+  animateTo({p:d.peronismoPct, n:d.noPeronismoPct, t:d.tercerasPct});
+}
+
+/* ═════════════ CINTAS ═════════════ */
+const SER = [
+  {k:'peronismo', c:'#1F4BFF', tx:'#fff',    n:'Peronismo',               s:'Peronismo'},
+  {k:'fit',       c:'#C8102E', tx:'#fff',    n:'FIT Unidad / Izquierda',  s:'FIT'},
+  {k:'otros',     c:'#12A150', tx:'#fff',    n:'Terceras vías / otros',   s:'Otros'},
+  {k:'blancoNulo',c:'#BEBEBE', tx:'#0A0A0A', n:'Blancos, nulos e imp.',   s:'Bl./Nulo'},
+  {k:'jxc',       c:'#FFB800', tx:'#0A0A0A', n:'Juntos / Cambiemos',      s:'JxC'},
+  {k:'lla',       c:'#7A3CFF', tx:'#fff',    n:'La Libertad Avanza',      s:'LLA'}
+];
+let RB = null, lastW = 0;
+function drawRibbon(){
+  const box = $('ribbon'); const W = Math.max(320, Math.floor(box.clientWidth));
+  const wide = W >= 820;
+  const H = wide ? 520 : 400, padL = 48, padR = wide ? 210 : 88, padT = 44, padB = 16;
+  const cw = W-padL-padR, ch = H-padT-padB, N = RIBBON.length;
+  const xs = RIBBON.map((_,i)=>padL + i*cw/(N-1));
+  const Y = f => padT + ch*(1-f);
+  const stacks = RIBBON.map(d=>{
+    const tot = SER.reduce((a,s)=>a+d[s.k],0); let acc = 0; const o = {};
+    SER.forEach(s=>{ const lo = acc/tot; acc += d[s.k]; o[s.k] = {lo, hi:acc/tot}; });
+    return o;
+  });
+  let svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución de coaliciones en la PBA 2015–2025">`;
+  // bandas
+  SER.forEach(s=>{
+    let d = `M${xs[0].toFixed(1)} ${Y(stacks[0][s.k].hi).toFixed(1)}`;
+    for(let i=1;i<N;i++){ const xm=(xs[i-1]+xs[i])/2; d += `C${xm.toFixed(1)} ${Y(stacks[i-1][s.k].hi).toFixed(1)} ${xm.toFixed(1)} ${Y(stacks[i][s.k].hi).toFixed(1)} ${xs[i].toFixed(1)} ${Y(stacks[i][s.k].hi).toFixed(1)}`; }
+    d += `L${xs[N-1].toFixed(1)} ${Y(stacks[N-1][s.k].lo).toFixed(1)}`;
+    for(let i=N-1;i>0;i--){ const xm=(xs[i-1]+xs[i])/2; d += `C${xm.toFixed(1)} ${Y(stacks[i][s.k].lo).toFixed(1)} ${xm.toFixed(1)} ${Y(stacks[i-1][s.k].lo).toFixed(1)} ${xs[i-1].toFixed(1)} ${Y(stacks[i-1][s.k].lo).toFixed(1)}`; }
+    svg += `<path d="${d}Z" fill="${s.c}" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>`;
+  });
+  // grilla vertical + años
+  RIBBON.forEach((d,i)=>{
+    const anchor = i===0 ? 'start' : (i===N-1 ? 'end' : 'middle');
+    svg += `<line x1="${xs[i]}" x2="${xs[i]}" y1="${padT}" y2="${padT+ch}" stroke="#fff" stroke-opacity=".35" stroke-dasharray="2 4"/>
+            <text x="${xs[i]}" y="26" text-anchor="${anchor}" class="yr">${d.year}</text>`;
+  });
+  // ejes
+  [0,.25,.5,.75,1].forEach(f=>{
+    svg += `<text x="0" y="${Y(f)+4}" class="ax">${Math.round(f*100)}%</text>`;
+  });
+  svg += `<line x1="${padL}" x2="${padL+cw}" y1="${Y(0)}" y2="${Y(0)}" stroke="#0A0A0A" stroke-width="1.5"/><line x1="${padL}" x2="${padL+cw}" y1="${Y(1)}" y2="${Y(1)}" stroke="#0A0A0A" stroke-width="1.5"/>`;
+  // valores dentro de bandas
+  RIBBON.forEach((d,i)=>{
+    SER.forEach(s=>{
+      const h = (stacks[i][s.k].hi - stacks[i][s.k].lo)*ch;
+      if(h < 19) return;
+      const my = Y((stacks[i][s.k].hi + stacks[i][s.k].lo)/2) + 4;
+      const anchor = i===0 ? 'start' : (i===N-1 ? 'end' : 'middle');
+      const dx = i===0 ? 8 : (i===N-1 ? -8 : 0);
+      svg += `<text x="${xs[i]+dx}" y="${my}" text-anchor="${anchor}" class="vl" fill="${s.tx}">${f1(d[s.k])}</text>`;
+    });
+  });
+  // etiquetas directas con anti-solapamiento
+  const items = SER.map(s=>({s, mid:Y((stacks[N-1][s.k].hi+stacks[N-1][s.k].lo)/2)})).sort((a,b)=>a.mid-b.mid);
+  const gap = 17; let prev = -1e9;
+  items.forEach(it=>{ it.y = Math.max(it.mid, prev+gap); prev = it.y; });
+  const over = items[items.length-1].y - (H-4);
+  if(over>0){ for(let i=items.length-1;i>=0;i--){ items[i].y -= over; } }
+  const lx = xs[N-1] + 16;
+  items.forEach(it=>{
+    const last = RIBBON[N-1][it.s.k];
+    const name = wide ? it.s.n : it.s.s;
+    svg += `<polyline points="${xs[N-1]+2},${it.mid} ${xs[N-1]+9},${it.mid} ${lx-5},${it.y} ${lx-2},${it.y}" fill="none" stroke="#0A0A0A" stroke-opacity=".5"/>
+            <rect x="${lx}" y="${it.y-5}" width="9" height="9" fill="${it.s.c}"/>
+            <text x="${lx+15}" y="${it.y+4}" class="rl">${name}${wide ? '' : ''}</text>`;
+    if(wide) svg += `<text x="${lx+15}" y="${it.y+4}" class="rv" dx="${(name.length*6.7+6).toFixed(0)}">${last>0?f1(last):'integrado en LLA'}</text>`;
+  });
+  svg += `<line id="hl" y1="${padT-6}" y2="${padT+ch}" stroke="#0A0A0A" stroke-width="2" style="visibility:hidden"/>`;
+  svg += `</svg>`;
+  $('rsvg').innerHTML = svg;
+  RB = {padL, cw, N, xs, W, padT};
+  lastW = W;
+}
+function ribbonHover(e){
+  if(!RB) return;
+  const box = $('ribbon'), r = box.getBoundingClientRect();
+  const x = e.clientX - r.left;
+  const step = RB.cw/(RB.N-1);
+  const i = Math.max(0, Math.min(RB.N-1, Math.round((x-RB.padL)/step)));
+  const d = RIBBON[i], hl = $('hl');
+  hl.setAttribute('x1', RB.xs[i]); hl.setAttribute('x2', RB.xs[i]); hl.style.visibility = 'visible';
+  const rows = [...SER].reverse().map(s=>`<div class="r"><span><i class="sq" style="background:${s.c}"></i>${s.n}</span><span class="num">${d[s.k]>0?f2(d[s.k]):'—'}</span></div>`).join('');
+  const nop = d.jxc + d.lla;
+  const tip = $('rtip');
+  tip.innerHTML = `<div class="h num">${d.year}</div>${rows}<div class="r t"><span>No-peronista</span><span class="num">${f2(nop)}</span></div>`;
+  const tw = 230;
+  let left = RB.xs[i] + 18; if(left + tw > RB.W) left = RB.xs[i] - tw - 18;
+  tip.style.left = Math.max(0,left) + 'px'; tip.style.top = (RB.padT + 8) + 'px'; tip.style.opacity = 1;
+}
+function ribbonLeave(){ $('rtip').style.opacity = 0; const hl = $('hl'); if(hl) hl.style.visibility = 'hidden'; }
+
+/* ═════════════ PARTICIPACIÓN ═════════════ */
+function renderPart(){
+  const min = Math.min(...STATS.map(s=>s.participacionPct));
+  $('part').innerHTML = STATS.map(s=>`
+    <div class="part-row">
+      <div class="y num">${s.year}</div>
+      <div class="tr"><b class="${s.participacionPct===min?'low':''}" style="width:${s.participacionPct}%"></b></div>
+      <div class="v num">${f2(s.participacionPct)}<small>Ausentismo ${f2(100-s.participacionPct)}</small></div>
+    </div>`).join('');
+}
+
+/* ═════════════ GEOGRAFÍA ═════════════ */
+function renderGeo(){
+  const tot = GEO.reduce((a,g)=>a+g.v,0);
+  $('segbar').innerHTML = GEO.map(g=>`<div style="flex:${g.v};background:${g.bg};color:${g.fg}" title="${g.n} · ${g.pad}">${g.code}</div>`).join('');
+  $('geo').innerHTML = GEO.map(g=>`
+    <article class="geo-c">
+      <div class="top"><h4>${g.n}</h4><span class="tag ${g.pov}">${g.povT}</span></div>
+      <div class="big num">${g.big}</div>
+      <div class="micro mute">Electores · padrón aprox. ${g.pad} · ${Math.round(g.v/tot*100)}% del conjunto</div>
+      <p class="desc">${g.d}</p>
+      <ul>${g.b.map(b=>`<li>${b}</li>`).join('')}</ul>
+    </article>`).join('');
+}
+
+/* ═════════════ DEBATE ═════════════ */
+function renderDebate(){
+  $('debate').innerHTML = DEBATE.map((d,i)=>`
+    <div class="dq">
+      <button aria-expanded="false" id="db-${i}" onclick="toggleDebate(${i})">
+        <span class="no num">${String(i+1).padStart(2,'0')}</span>
+        <span class="tt">${d.t}</span>
+        <span class="pm" aria-hidden="true">+</span>
+      </button>
+      <div class="dp" id="dp-${i}"><div>
+        <div class="in">
+          <div class="a"><div class="micro mute">Interpretación académica</div><p>${d.i}</p></div>
+          <div class="b"><div class="micro">Pregunta de debate</div><p>${d.q}</p></div>
+        </div>
+      </div></div>
+    </div>`).join('');
+}
+function toggleDebate(i){
+  const p = $('dp-'+i), b = $('db-'+i), open = p.classList.contains('open');
+  document.querySelectorAll('.dp').forEach(x=>x.classList.remove('open'));
+  document.querySelectorAll('.dq>button').forEach(x=>x.setAttribute('aria-expanded','false'));
+  if(!open){ p.classList.add('open'); b.setAttribute('aria-expanded','true'); }
+}
+
+/* ═════════════ SCROLL ═════════════ */
+const SECS = ['tesis','dimensiones','simulador','territorio','debate'];
+const navLinks = document.querySelectorAll('#nav a');
+function onScroll(){
+  const total = document.documentElement.scrollHeight - innerHeight;
+  document.querySelector('#prog i').style.width = (total>0 ? scrollY/total*100 : 0) + '%';
+  let a = -1;
+  SECS.forEach((id,i)=>{ const el = $(id); if(el && el.getBoundingClientRect().top <= innerHeight*.35) a = i; });
+  navLinks.forEach((l,i)=>l.classList.toggle('on', i===a));
+}
+addEventListener('scroll', onScroll, {passive:true});
+
+/* ═════════════ INIT ═════════════ */
+document.addEventListener('DOMContentLoaded', ()=>{
+  $('years').innerHTML = STATS.map(s=>`<button data-y="${s.year}" onclick="changeSimYear(${s.year})" class="num">${s.year}</button>`).join('');
+  renderTabs(); initSim(); renderPart(); renderGeo(); renderDebate();
+  changeSimYear(2025);
+  drawRibbon();
+  const rb = $('ribbon');
+  rb.addEventListener('pointermove', ribbonHover);
+  rb.addEventListener('pointerleave', ribbonLeave);
+  new ResizeObserver(()=>{ if(Math.floor(rb.clientWidth)!==lastW) drawRibbon(); }).observe(rb);
+  onScroll();
+});
+</script>
+</body>
+</html>
