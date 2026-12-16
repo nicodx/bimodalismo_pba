@@ -35,6 +35,7 @@ body{
   background:var(--paper);color:var(--ink);
   font-family:'Inter',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
   font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  overflow-x:clip;
 }
 a{color:inherit}
 button{font:inherit;color:inherit}
@@ -58,11 +59,11 @@ button{font:inherit;color:inherit}
 
 /* ── HERO ── */
 .hero{padding-top:28px}
-.hero-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.draft{border:1.5px solid var(--accent);color:var(--accent);padding:3px 8px}
+.hero-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;row-gap:8px}
+.draft{display:inline-block;border:1.5px solid var(--accent);color:var(--accent);padding:3px 8px}
 .hero h1{
   font-weight:800;text-transform:uppercase;letter-spacing:-.055em;line-height:.86;
-  font-size:clamp(50px,11.6vw,170px);margin:56px 0 30px;
+  font-size:clamp(34px,10.5vw,170px);margin:56px 0 30px;
 }
 .hero h2{
   font-weight:800;text-transform:uppercase;letter-spacing:-.035em;line-height:.98;
@@ -86,7 +87,7 @@ button{font:inherit;color:inherit}
 .sec{padding-top:96px;scroll-margin-top:40px}
 .sec-head{border-top:2px solid var(--ink);padding-top:14px;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-bottom:48px}
 .sec-head .k{grid-column:span 3}
-.sec-head h2{grid-column:span 9;font-size:clamp(30px,5vw,70px);font-weight:800;letter-spacing:-.045em;line-height:.95;text-transform:uppercase}
+.sec-head h2{grid-column:span 9;font-size:clamp(24px,6vw,70px);font-weight:800;letter-spacing:-.045em;line-height:.95;text-transform:uppercase;overflow-wrap:break-word}
 .sec-head p.sub{grid-column:4/-1;font-size:15px;color:var(--mute);max-width:560px;margin-top:-4px}
 
 /* ── TESIS ── */
@@ -121,12 +122,11 @@ button{font:inherit;color:inherit}
 .card .src{margin-top:16px;font-size:11px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--mute)}
 
 /* ── SIMULADOR ── */
-.years{display:flex;flex-wrap:wrap;border:1px solid var(--ink);width:max-content;max-width:100%;margin-bottom:40px}
+.years{display:inline-grid;grid-template-columns:repeat(6,auto);gap:1px;background:var(--ink);border:1px solid var(--ink);max-width:100%;margin-bottom:40px}
 .years button{
-  background:none;border:0;border-right:1px solid var(--ink);padding:10px 22px;cursor:pointer;
+  background:var(--paper);border:0;padding:10px 22px;cursor:pointer;
   font-size:clamp(18px,2.2vw,28px);font-weight:800;letter-spacing:-.04em;transition:background .15s,color .15s;
 }
-.years button:last-child{border-right:0}
 .years button:hover{background:var(--soft)}
 .years button.on{background:var(--ink);color:#fff}
 .sim-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:48px 24px}
@@ -134,6 +134,10 @@ button{font:inherit;color:inherit}
 .sim-r{grid-column:span 5}
 #sim{width:100%;height:auto;display:block;overflow:visible}
 #sim text{font-family:inherit}
+.sim-axis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px 0 0 44px;text-align:center}
+.sim-axis .ax-col{min-width:0}
+.sim-axis .ax-h{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;line-height:1.2}
+.sim-axis .ax-s{font-size:12px;font-weight:500;color:var(--mute);line-height:1.3;margin-top:3px;overflow-wrap:break-word}
 .reading{margin-top:28px;border-top:2px solid var(--ink);padding-top:12px;display:grid;grid-template-columns:1fr;gap:10px}
 .reading p{font-size:clamp(17px,1.7vw,21px);font-weight:500;line-height:1.35;letter-spacing:-.015em}
 .stat{padding:14px 0 20px;border-top:1px solid var(--ink)}
@@ -142,10 +146,12 @@ button{font:inherit;color:inherit}
 .stat .big{font-size:clamp(54px,7vw,104px);font-weight:800;letter-spacing:-.06em;line-height:.95;margin:2px 0 14px}
 .bar{height:10px;background:var(--soft);position:relative}
 .bar b{position:absolute;left:0;top:0;bottom:0;transition:width .6s cubic-bezier(.2,.7,.2,1)}
-.stat .sub{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:12px;color:var(--mute);font-weight:500}
+.stat .sub{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;row-gap:4px;margin-top:8px;font-size:12px;color:var(--mute);font-weight:500}
 .compo{margin-top:6px;padding-top:14px;border-top:1px solid var(--ink)}
 .comp{display:flex;height:34px;margin-top:10px;background:var(--soft)}
 .comp>div{display:flex;align-items:center;padding:0 10px;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;transition:flex .5s}
+.comp-leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:12px;font-weight:600}
+.comp-leg span{display:inline-flex;align-items:center}
 .mini{display:grid;grid-template-columns:repeat(4,1fr);margin-top:28px;border-top:1px solid var(--ink)}
 .mini>div{padding:12px 12px 4px 0}
 .mini>div+div{padding-left:12px;border-left:1px solid var(--hair)}
@@ -164,7 +170,17 @@ button{font:inherit;color:inherit}
 #ribbon .vl{font-size:11px;font-weight:700}
 #ribbon .rl{font-size:12px;font-weight:700;fill:#0A0A0A}
 #ribbon .rv{font-size:12px;font-weight:500;fill:#6E6E6E}
+#ribbon.compact .yr{font-size:11px}
+#ribbon.compact .vl{font-size:10px}
+#ribbon.compact .ax{font-size:10px}
+.rleg{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin-top:14px;padding-top:12px;border-top:1px solid var(--hair);font-size:12px}
+.rleg.show{display:grid}
+.rleg .ri{display:flex;justify-content:space-between;align-items:baseline;gap:8px;min-width:0}
+.rleg .rn{display:inline-flex;align-items:center;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rleg .rv{color:var(--mute);font-weight:500;white-space:nowrap;flex-shrink:0}
 #rtip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;padding:12px 14px;font-size:12px;min-width:210px;opacity:0;transition:opacity .12s;z-index:5}
+#ribbon.compact #rtip{position:static;width:100%;min-width:0;margin-top:12px;display:none;opacity:1;pointer-events:auto}
+#ribbon.compact #rtip.show{display:block}
 #rtip .h{font-size:20px;font-weight:800;letter-spacing:-.04em;margin-bottom:8px}
 #rtip .r{display:flex;justify-content:space-between;gap:18px;padding:2px 0}
 #rtip .r span:first-child{display:flex;align-items:center}
@@ -186,10 +202,13 @@ button{font:inherit;color:inherit}
 .segbar>div{display:flex;align-items:flex-end;padding:6px 8px;font-size:12px;font-weight:800;letter-spacing:-.01em;border-right:1px solid #fff;min-width:0;overflow:hidden}
 .segbar>div:last-child{border-right:0}
 .segcap{display:flex;justify-content:space-between;margin-top:8px;gap:12px;flex-wrap:wrap}
-.geo{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 32px;margin-top:56px}
+.segleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12px;font-weight:600}
+.segleg span{display:inline-flex;align-items:center;white-space:nowrap}
+.segleg em{font-style:normal;color:var(--mute);font-weight:500;margin-left:4px}
+.geo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:0 32px;margin-top:56px}
 .geo-c{border-top:2px solid var(--ink);padding:14px 0 40px}
-.geo-c .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.geo-c h4{font-size:18px;font-weight:800;letter-spacing:-.025em;line-height:1.1;text-transform:uppercase;max-width:60%}
+.geo-c .top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px 12px}
+.geo-c h4{font-size:18px;font-weight:800;letter-spacing:-.025em;line-height:1.1;text-transform:uppercase;flex:1 1 160px;min-width:0}
 .tag{font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:3px 8px;border:1px solid var(--ink);white-space:nowrap}
 .tag.alta{background:var(--accent);border-color:var(--accent);color:#fff}
 .tag.media{background:var(--ink);color:#fff}
@@ -235,19 +254,65 @@ footer{margin-top:120px;border-top:2px solid var(--ink)}
 }
 @media(max-width:760px){
   .wrap{padding:0 20px}
+  #hdr .in{height:auto;min-height:48px;padding:10px 0;gap:12px}
+  #hdr .in .micro{font-size:11px}
+  #hdr .in .mute{white-space:nowrap;flex-shrink:0}
+  .hero h1{margin:32px 0 20px}
+  .hero-row{margin-top:40px;gap:16px}
+  .stats3{margin-top:48px}
+  .hero-bottom{padding:40px 0 24px;gap:24px}
+  .idx a{padding:6px 0}
   .keys,.cards,.stats3{grid-template-columns:1fr}
   .stats3>div+div{padding-left:0;border-left:0;border-top:1px solid var(--hair)}
   .card,.card:nth-child(even){padding:22px 0 28px;border-left:0}
+  .sec{padding-top:64px}
+  .sec-head{gap:12px;margin-bottom:32px}
+  .sec-head p.sub{margin-top:0}
+  .keys{margin-top:40px;gap:20px}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;overflow-x:visible;gap:1px;background:var(--ink);border:1px solid var(--ink)}
+  .tabs button{min-width:0;border-right:0;background:var(--paper);padding:12px;flex-direction:column;gap:4px;align-items:flex-start}
+  .tabs button:hover{background:var(--soft)}
+  .tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+  .panel-head{padding:28px 0 20px;gap:12px}
+  .years{display:grid;grid-template-columns:repeat(3,1fr);width:100%;margin-bottom:28px}
+  .years button{padding:12px 8px;text-align:center;font-size:20px}
+  .sim-grid{gap:32px 0}
+  .sim-axis{padding:10px 0 0 0;gap:6px}
+  .sim-axis .ax-h{font-size:10px}
+  .sim-axis .ax-s{font-size:11px}
   .mini{grid-template-columns:1fr 1fr}
-  .mini>div:nth-child(3){padding-left:0;border-left:0}
-  .mini>div:nth-child(n+3){border-top:1px solid var(--hair);margin-top:8px}
-  .dp .in{grid-template-columns:1fr;padding-left:0}
-  .dq>button{grid-template-columns:44px 1fr 24px}
-  .part-row{grid-template-columns:54px 1fr 90px;gap:12px}
+  .mini>div{padding:12px 12px 12px 0;min-width:0}
+  .mini>div:nth-child(even){padding-left:12px;padding-right:0;border-left:1px solid var(--hair)}
+  .mini>div:nth-child(odd){padding-left:0;border-left:0}
+  .mini>div:nth-child(n+3){border-top:1px solid var(--hair);margin-top:0}
+  .chart-block{margin-top:56px}
+  .dp .in{grid-template-columns:1fr;padding:4px 0 24px 0;gap:16px}
+  .dp .b{padding:18px}
+  .dq>button{grid-template-columns:36px 1fr 24px;gap:12px;padding:18px 0}
+  .dq .no{font-size:22px}
+  .dq .pm{font-size:24px}
+  .part-row{grid-template-columns:56px 1fr 130px;gap:12px}
+  .part-row .y{font-size:20px}
+  .segbar{height:48px}
+  .segbar>div{padding:4px 4px;font-size:11px;justify-content:center}
+  .segbar>div.tiny span{display:none}
+  .geo{margin-top:36px}
   .hero-row .r{text-align:left}
   .hero-bottom,.foot-grid{grid-template-columns:1fr}
-  .sec{padding-top:72px}
-  .years button{padding:9px 14px}
+  footer{margin-top:72px}
+  .foot-grid{padding:40px 0 20px;gap:24px}
+}
+@media(max-width:520px){
+  .part-row{grid-template-columns:auto 1fr;gap:8px 12px;padding:14px 0}
+  .part-row .y{grid-row:1;grid-column:1;font-size:20px}
+  .part-row .v{grid-row:1;grid-column:2;text-align:right;display:flex;justify-content:flex-end;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .part-row .v small{display:inline}
+  .part-row .tr{grid-row:2;grid-column:1/-1;height:18px}
+  .rleg{grid-template-columns:1fr}
+}
+@media(max-width:420px){
+  .hero h1{font-size:clamp(30px,9.6vw,46px)}
+  .segbar>div{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
@@ -351,7 +416,7 @@ footer{margin-top:120px;border-top:2px solid var(--ink)}
 
   <div class="sim-grid">
     <div class="sim-l">
-      <svg id="sim" viewBox="0 0 640 372" role="img" aria-label="Distribución bimodal del electorado bonaerense">
+      <svg id="sim" viewBox="0 0 640 314" role="img" aria-label="Distribución bimodal del electorado bonaerense">
         <title>Distribución bimodal del electorado bonaerense</title>
         <g id="sim-grid"></g>
         <line id="sim-mid" stroke="#0A0A0A" stroke-opacity=".25" stroke-dasharray="3 4"/>
@@ -367,9 +432,9 @@ footer{margin-top:120px;border-top:2px solid var(--ink)}
         <rect id="dN" width="10" height="10" fill="#7A3CFF"/>
         <text id="tP" font-size="34" font-weight="800" text-anchor="middle" fill="#1F4BFF" letter-spacing="-1.5"></text>
         <text id="tN" font-size="34" font-weight="800" text-anchor="middle" fill="#7A3CFF" letter-spacing="-1.5"></text>
-        <text id="tT" font-size="14" font-weight="800" text-anchor="middle" fill="#12A150"></text>
-        <g id="sim-axis"></g>
+        <text id="tT" font-size="16" font-weight="800" text-anchor="middle" fill="#12A150"></text>
       </svg>
+      <div class="sim-axis" id="sim-axis"></div>
 
       <div class="reading">
         <span class="micro mute">Lectura — <span id="ytitle" style="color:var(--accent)">Elecciones 2025</span></span>
@@ -395,6 +460,7 @@ footer{margin-top:120px;border-top:2px solid var(--ink)}
       <div class="compo">
         <div class="micro mute">Composición interna del modo no-peronista</div>
         <div class="comp" id="comp"></div>
+        <div class="comp-leg" id="comp-leg"></div>
       </div>
       <div class="mini">
         <div><span class="micro"><i class="sq" style="background:var(--otros)"></i>Terceras</span><b class="num" id="t-pct"></b><span class="s" id="t-lab"></span></div>
@@ -409,9 +475,9 @@ footer{margin-top:120px;border-top:2px solid var(--ink)}
   <div class="chart-block">
     <div class="chart-title">
       <h3>Evolución de coaliciones · 2015—2025</h3>
-      <p>Los dos modos quedan en los extremos de cada columna. Pasá el cursor por el gráfico para ver los valores de cada elección.</p>
+      <p>Los dos modos quedan en los extremos de cada columna. Pasá el cursor o tocá una columna para ver los valores de cada elección.</p>
     </div>
-    <div id="ribbon"><div id="rsvg"></div><div id="rtip"></div></div>
+    <div id="ribbon"><div id="rsvg"></div><div class="rleg" id="rleg"></div><div id="rtip"></div></div>
     <p class="foot">Cada columna está normalizada a 100% para poder comparar las cintas; los valores dentro de las bandas y en el tooltip son los porcentajes originales, que en la fuente se calculan sobre bases distintas (suman entre 96% y 110% según el año). En 2025 el PRO bonaerense se integra a la lista de LLA, por eso Juntos deja de aparecer como espacio separado.</p>
   </div>
 
@@ -433,6 +499,7 @@ footer{margin-top:120px;border-top:2px solid var(--ink)}
     <p class="sub">Las cinco agrupaciones de secciones clave, ordenadas por peso en el padrón bonaerense.</p>
   </div>
   <div class="segbar" id="segbar"></div>
+  <div class="segleg" id="segleg"></div>
   <div class="segcap micro mute"><span>Peso en el padrón (ancho proporcional)</span><span>Rojo = pobreza alta</span></div>
   <div class="geo" id="geo"></div>
 </section>
@@ -444,7 +511,7 @@ footer{margin-top:120px;border-top:2px solid var(--ink)}
     <h2>Guía de debate: 8 conclusiones</h2>
     <p class="sub">Desplegá una conclusión para ver su interpretación y la pregunta que dispara la discusión.</p>
   </div>
-  <div id="debate"></div>
+  <div id="debate-list"></div>
 </section>
 
 <!-- ══════ FOOTER ══════ -->
@@ -615,7 +682,7 @@ function switchTab(id){
 }
 
 /* ═════════════ SIMULADOR ═════════════ */
-const SVG = {x0:44, x1:624, y0:30, y1:310, max:60};
+const SVG = {x0:44, x1:624, y0:40, y1:306, max:60};
 const sy = v => SVG.y1 - (v/SVG.max)*(SVG.y1-SVG.y0);
 const sw = SVG.x1 - SVG.x0;
 const CP = .24, CN = .76, CT = .5, SIG = .1, SIGT = .055;
@@ -625,7 +692,7 @@ function initSim(){
   let g = '';
   [0,20,40,60].forEach(v=>{
     g += `<line x1="${SVG.x0}" x2="${SVG.x1}" y1="${sy(v)}" y2="${sy(v)}" stroke="#0A0A0A" stroke-opacity="${v===0?1:.12}" stroke-width="${v===0?1.5:1}"/>
-          <text x="0" y="${sy(v)+4}" font-size="11" font-weight="600" fill="#6E6E6E">${v}%</text>`;
+          <text x="0" y="${sy(v)+4}" font-size="13" font-weight="600" fill="#6E6E6E">${v}%</text>`;
   });
   $('sim-grid').innerHTML = g;
   const mid = SVG.x0 + sw*CT;
@@ -668,15 +735,10 @@ function animateTo(target){
   })(performance.now());
 }
 function setAxis(d){
-  const y = SVG.y1 + 26, y2 = SVG.y1 + 44;
-  const X = c => SVG.x0 + sw*c;
   $('sim-axis').innerHTML =
-    `<text x="${X(CP)}" y="${y}" font-size="12" font-weight="800" text-anchor="middle" fill="#1F4BFF" letter-spacing=".4">MODO PERONISTA</text>
-     <text x="${X(CP)}" y="${y2}" font-size="12" font-weight="500" text-anchor="middle" fill="#6E6E6E">${d.peronismoLabel}</text>
-     <text x="${X(CT)}" y="${y}" font-size="12" font-weight="800" text-anchor="middle" fill="#6E6E6E" letter-spacing=".4">CENTRO</text>
-     <text x="${X(CT)}" y="${y2}" font-size="12" font-weight="500" text-anchor="middle" fill="#6E6E6E">${d.tercerasPct>1?d.tercerasLabel:''}</text>
-     <text x="${X(CN)}" y="${y}" font-size="12" font-weight="800" text-anchor="middle" fill="#7A3CFF" letter-spacing=".4">MODO NO-PERONISTA</text>
-     <text x="${X(CN)}" y="${y2}" font-size="12" font-weight="500" text-anchor="middle" fill="#6E6E6E">${d.noPeronismoLabel}</text>`;
+    `<div class="ax-col"><div class="ax-h" style="color:var(--p)">Modo peronista</div><div class="ax-s">${d.peronismoLabel}</div></div>
+     <div class="ax-col"><div class="ax-h mute">Centro</div><div class="ax-s">${d.tercerasPct>1?d.tercerasLabel:'—'}</div></div>
+     <div class="ax-col"><div class="ax-h" style="color:var(--lla)">Modo no-peronista</div><div class="ax-s">${d.noPeronismoLabel}</div></div>`;
 }
 function changeSimYear(year){
   currentYear = year;
@@ -695,15 +757,22 @@ function changeSimYear(year){
   $('n-votos').textContent = nf(d.noPeronismoVotos) + ' votos';
   $('n-tot').textContent = 'de ' + nf(d.electores) + ' electores';
   // composición
-  let comp = '';
+  let comp = '', leg = '';
   if(d.llaPct>0 && d.juntosPct>0){
-    comp = `<div style="flex:${d.juntosPct};background:var(--jxc);color:#0A0A0A">JxC ${f1(d.juntosPct)}</div><div style="flex:${d.llaPct};background:var(--lla);color:#fff">LLA ${f1(d.llaPct)}</div>`;
+    const tot = d.juntosPct + d.llaPct;
+    const jLab = d.juntosPct/tot >= .25 ? `JxC ${f1(d.juntosPct)}` : '';
+    const lLab = d.llaPct/tot >= .25 ? `LLA ${f1(d.llaPct)}` : '';
+    comp = `<div style="flex:${d.juntosPct};background:var(--jxc);color:#0A0A0A">${jLab}</div><div style="flex:${d.llaPct};background:var(--lla);color:#fff">${lLab}</div>`;
+    leg = `<span><i class="sq" style="background:var(--jxc)"></i>JxC <span class="num">&nbsp;${f1(d.juntosPct)}</span></span><span><i class="sq" style="background:var(--lla)"></i>LLA <span class="num">&nbsp;${f1(d.llaPct)}</span></span>`;
   } else if(d.llaPct>0){
     comp = `<div style="flex:1;background:var(--lla);color:#fff">La Libertad Avanza ${f1(d.llaPct)}</div>`;
+    leg = `<span><i class="sq" style="background:var(--lla)"></i>La Libertad Avanza <span class="num">&nbsp;${f1(d.llaPct)}</span></span>`;
   } else {
     comp = `<div style="flex:1;background:var(--jxc);color:#0A0A0A">${d.noPeronismoLabel} ${f1(d.juntosPct)}</div>`;
+    leg = `<span><i class="sq" style="background:var(--jxc)"></i>${d.noPeronismoLabel} <span class="num">&nbsp;${f1(d.juntosPct)}</span></span>`;
   }
   $('comp').innerHTML = comp;
+  $('comp-leg').innerHTML = leg;
   $('t-pct').textContent = d.tercerasPct>0 ? f2(d.tercerasPct) : '—';
   $('t-lab').textContent = d.tercerasLabel;
   $('i-pct').textContent = f2(d.izquierdaPct);
@@ -723,11 +792,15 @@ const SER = [
   {k:'jxc',       c:'#FFB800', tx:'#0A0A0A', n:'Juntos / Cambiemos',      s:'JxC'},
   {k:'lla',       c:'#7A3CFF', tx:'#fff',    n:'La Libertad Avanza',      s:'LLA'}
 ];
-let RB = null, lastW = 0;
+let RB = null, lastW = 0, activeRibbonIdx = null;
 function drawRibbon(){
-  const box = $('ribbon'); const W = Math.max(320, Math.floor(box.clientWidth));
-  const wide = W >= 820;
-  const H = wide ? 520 : 400, padL = 48, padR = wide ? 210 : 88, padT = 44, padB = 16;
+  const box = $('ribbon'); const W = Math.max(260, Math.floor(box.clientWidth));
+  const wide = W >= 820, compact = W < 680;
+  box.classList.toggle('compact', compact);
+  const H = wide ? 520 : (compact ? 340 : 420);
+  const padL = compact ? 34 : (wide ? 48 : 44);
+  const padR = wide ? 225 : (compact ? 10 : 105);
+  const padT = compact ? 36 : 44, padB = compact ? 14 : 16;
   const cw = W-padL-padR, ch = H-padT-padB, N = RIBBON.length;
   const xs = RIBBON.map((_,i)=>padL + i*cw/(N-1));
   const Y = f => padT + ch*(1-f);
@@ -749,7 +822,7 @@ function drawRibbon(){
   RIBBON.forEach((d,i)=>{
     const anchor = i===0 ? 'start' : (i===N-1 ? 'end' : 'middle');
     svg += `<line x1="${xs[i]}" x2="${xs[i]}" y1="${padT}" y2="${padT+ch}" stroke="#fff" stroke-opacity=".35" stroke-dasharray="2 4"/>
-            <text x="${xs[i]}" y="26" text-anchor="${anchor}" class="yr">${d.year}</text>`;
+            <text x="${xs[i]}" y="24" text-anchor="${anchor}" class="yr">${d.year}</text>`;
   });
   // ejes
   [0,.25,.5,.75,1].forEach(f=>{
@@ -757,54 +830,94 @@ function drawRibbon(){
   });
   svg += `<line x1="${padL}" x2="${padL+cw}" y1="${Y(0)}" y2="${Y(0)}" stroke="#0A0A0A" stroke-width="1.5"/><line x1="${padL}" x2="${padL+cw}" y1="${Y(1)}" y2="${Y(1)}" stroke="#0A0A0A" stroke-width="1.5"/>`;
   // valores dentro de bandas
+  const minH = compact ? 22 : 19;
   RIBBON.forEach((d,i)=>{
     SER.forEach(s=>{
       const h = (stacks[i][s.k].hi - stacks[i][s.k].lo)*ch;
-      if(h < 19) return;
+      if(h < minH) return;
       const my = Y((stacks[i][s.k].hi + stacks[i][s.k].lo)/2) + 4;
       const anchor = i===0 ? 'start' : (i===N-1 ? 'end' : 'middle');
-      const dx = i===0 ? 8 : (i===N-1 ? -8 : 0);
-      svg += `<text x="${xs[i]+dx}" y="${my}" text-anchor="${anchor}" class="vl" fill="${s.tx}">${f1(d[s.k])}</text>`;
+      const dx = i===0 ? (compact?4:8) : (i===N-1 ? (compact?-4:-8) : 0);
+      const label = (compact && W < 520) ? Math.round(d[s.k]) + '%' : f1(d[s.k]);
+      svg += `<text x="${xs[i]+dx}" y="${my}" text-anchor="${anchor}" class="vl" fill="${s.tx}">${label}</text>`;
     });
   });
-  // etiquetas directas con anti-solapamiento
-  const items = SER.map(s=>({s, mid:Y((stacks[N-1][s.k].hi+stacks[N-1][s.k].lo)/2)})).sort((a,b)=>a.mid-b.mid);
-  const gap = 17; let prev = -1e9;
-  items.forEach(it=>{ it.y = Math.max(it.mid, prev+gap); prev = it.y; });
-  const over = items[items.length-1].y - (H-4);
-  if(over>0){ for(let i=items.length-1;i>=0;i--){ items[i].y -= over; } }
-  const lx = xs[N-1] + 16;
-  items.forEach(it=>{
-    const last = RIBBON[N-1][it.s.k];
-    const name = wide ? it.s.n : it.s.s;
-    svg += `<polyline points="${xs[N-1]+2},${it.mid} ${xs[N-1]+9},${it.mid} ${lx-5},${it.y} ${lx-2},${it.y}" fill="none" stroke="#0A0A0A" stroke-opacity=".5"/>
-            <rect x="${lx}" y="${it.y-5}" width="9" height="9" fill="${it.s.c}"/>
-            <text x="${lx+15}" y="${it.y+4}" class="rl">${name}${wide ? '' : ''}</text>`;
-    if(wide) svg += `<text x="${lx+15}" y="${it.y+4}" class="rv" dx="${(name.length*6.7+6).toFixed(0)}">${last>0?f1(last):'integrado en LLA'}</text>`;
-  });
+  // etiquetas directas o leyenda móvil
+  if(!compact){
+    const items = SER.map(s=>({s, mid:Y((stacks[N-1][s.k].hi+stacks[N-1][s.k].lo)/2)})).sort((a,b)=>a.mid-b.mid);
+    const gap = 17; let prev = -1e9;
+    items.forEach(it=>{ it.y = Math.max(it.mid, prev+gap); prev = it.y; });
+    const over = items[items.length-1].y - (H-4);
+    if(over>0){ for(let i=items.length-1;i>=0;i--){ items[i].y -= over; } }
+    const lx = xs[N-1] + 16;
+    items.forEach(it=>{
+      const last = RIBBON[N-1][it.s.k];
+      const name = wide ? it.s.n : it.s.s;
+      svg += `<polyline points="${xs[N-1]+2},${it.mid} ${xs[N-1]+9},${it.mid} ${lx-5},${it.y} ${lx-2},${it.y}" fill="none" stroke="#0A0A0A" stroke-opacity=".5"/>
+              <rect x="${lx}" y="${it.y-5}" width="9" height="9" fill="${it.s.c}"/>
+              <text x="${lx+15}" y="${it.y+4}" class="rl">${name}</text>`;
+      if(wide) svg += `<text x="${lx+15}" y="${it.y+4}" class="rv" dx="${(name.length*6.7+6).toFixed(0)}">${last>0?f1(last):'integrado en LLA'}</text>`;
+    });
+    $('rleg').classList.remove('show');
+    $('rleg').innerHTML = '';
+  } else {
+    $('rleg').innerHTML = [...SER].reverse().map(s=>{
+      const last = RIBBON[N-1][s.k];
+      return `<div class="ri"><span class="rn"><i class="sq" style="background:${s.c}"></i>${s.n}</span><span class="rv num">${last>0?f1(last):'en LLA'}</span></div>`;
+    }).join('');
+    $('rleg').classList.add('show');
+  }
   svg += `<line id="hl" y1="${padT-6}" y2="${padT+ch}" stroke="#0A0A0A" stroke-width="2" style="visibility:hidden"/>`;
   svg += `</svg>`;
   $('rsvg').innerHTML = svg;
-  RB = {padL, cw, N, xs, W, padT};
+  RB = {padL, cw, N, xs, W, padT, compact};
   lastW = W;
+  ribbonLeave();
 }
-function ribbonHover(e){
-  if(!RB) return;
+function ribbonIdxFromEvent(e){
   const box = $('ribbon'), r = box.getBoundingClientRect();
   const x = e.clientX - r.left;
   const step = RB.cw/(RB.N-1);
-  const i = Math.max(0, Math.min(RB.N-1, Math.round((x-RB.padL)/step)));
+  return Math.max(0, Math.min(RB.N-1, Math.round((x-RB.padL)/step)));
+}
+function ribbonShow(i){
+  activeRibbonIdx = i;
   const d = RIBBON[i], hl = $('hl');
   hl.setAttribute('x1', RB.xs[i]); hl.setAttribute('x2', RB.xs[i]); hl.style.visibility = 'visible';
   const rows = [...SER].reverse().map(s=>`<div class="r"><span><i class="sq" style="background:${s.c}"></i>${s.n}</span><span class="num">${d[s.k]>0?f2(d[s.k]):'—'}</span></div>`).join('');
   const nop = d.jxc + d.lla;
   const tip = $('rtip');
   tip.innerHTML = `<div class="h num">${d.year}</div>${rows}<div class="r t"><span>No-peronista</span><span class="num">${f2(nop)}</span></div>`;
-  const tw = 230;
-  let left = RB.xs[i] + 18; if(left + tw > RB.W) left = RB.xs[i] - tw - 18;
-  tip.style.left = Math.max(0,left) + 'px'; tip.style.top = (RB.padT + 8) + 'px'; tip.style.opacity = 1;
+  if(RB.compact){
+    tip.style.left = ''; tip.style.top = ''; tip.style.opacity = '';
+    tip.classList.add('show');
+  } else {
+    tip.classList.remove('show');
+    const tw = 230;
+    let left = RB.xs[i] + 18;
+    if(left + tw > RB.W) left = RB.xs[i] - tw - 18;
+    left = Math.max(0, Math.min(Math.max(0, RB.W - tw), left));
+    tip.style.left = left + 'px'; tip.style.top = (RB.padT + 8) + 'px'; tip.style.opacity = 1;
+  }
 }
-function ribbonLeave(){ $('rtip').style.opacity = 0; const hl = $('hl'); if(hl) hl.style.visibility = 'hidden'; }
+function ribbonHover(e){
+  if(!RB) return;
+  ribbonShow(ribbonIdxFromEvent(e));
+}
+function ribbonClick(e){
+  if(!RB) return;
+  const i = ribbonIdxFromEvent(e);
+  if(RB.compact && activeRibbonIdx === i){ ribbonLeave(); return; }
+  ribbonShow(i);
+}
+function ribbonLeave(){
+  activeRibbonIdx = null;
+  const tip = $('rtip');
+  tip.style.opacity = 0;
+  tip.classList.remove('show');
+  const hl = $('hl');
+  if(hl) hl.style.visibility = 'hidden';
+}
 
 /* ═════════════ PARTICIPACIÓN ═════════════ */
 function renderPart(){
@@ -820,7 +933,8 @@ function renderPart(){
 /* ═════════════ GEOGRAFÍA ═════════════ */
 function renderGeo(){
   const tot = GEO.reduce((a,g)=>a+g.v,0);
-  $('segbar').innerHTML = GEO.map(g=>`<div style="flex:${g.v};background:${g.bg};color:${g.fg}" title="${g.n} · ${g.pad}">${g.code}</div>`).join('');
+  $('segbar').innerHTML = GEO.map(g=>`<div class="${g.v/tot<0.08?'tiny':''}" style="flex:${g.v};background:${g.bg};color:${g.fg}" title="${g.n} · ${g.pad}"><span>${g.code}</span></div>`).join('');
+  $('segleg').innerHTML = GEO.map(g=>`<span><i class="sq" style="background:${g.bg}"></i>${g.code}<em class="num">${Math.round(g.v/tot*100)}%</em></span>`).join('');
   $('geo').innerHTML = GEO.map(g=>`
     <article class="geo-c">
       <div class="top"><h4>${g.n}</h4><span class="tag ${g.pov}">${g.povT}</span></div>
@@ -833,7 +947,7 @@ function renderGeo(){
 
 /* ═════════════ DEBATE ═════════════ */
 function renderDebate(){
-  $('debate').innerHTML = DEBATE.map((d,i)=>`
+  $('debate-list').innerHTML = DEBATE.map((d,i)=>`
     <div class="dq">
       <button aria-expanded="false" id="db-${i}" onclick="toggleDebate(${i})">
         <span class="no num">${String(i+1).padStart(2,'0')}</span>
@@ -874,8 +988,9 @@ document.addEventListener('DOMContentLoaded', ()=>{
   changeSimYear(2025);
   drawRibbon();
   const rb = $('ribbon');
-  rb.addEventListener('pointermove', ribbonHover);
-  rb.addEventListener('pointerleave', ribbonLeave);
+  rb.addEventListener('pointermove', e => { if(e.pointerType !== 'touch' && !RB?.compact) ribbonHover(e); });
+  rb.addEventListener('pointerleave', () => { if(!RB?.compact) ribbonLeave(); });
+  rb.addEventListener('click', ribbonClick);
   new ResizeObserver(()=>{ if(Math.floor(rb.clientWidth)!==lastW) drawRibbon(); }).observe(rb);
   onScroll();
 });
